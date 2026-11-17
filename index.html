@@ -383,13 +383,13 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/11/16/hello-world/" target="_self">
+        <a href="/2026/11/17/hello-world/" target="_self">
           Hello World
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/11/16/hello-world/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/11/17/hello-world/" target="_self">
         <div>
           Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub. Quick
         </div>
@@ -399,12 +399,73 @@
         
           <div class="post-meta mr-3">
             <i class="iconfont icon-date"></i>
-            <time datetime="2026-11-16 18:22" pubdate>
+            <time datetime="2026-11-17 13:25" pubdate>
+              2026-11-17
+            </time>
+          </div>
+        
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/11/16/context-and-memory/" target="_self">
+          context-and-memory
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/11/16/context-and-memory/" target="_self">
+        <div>
+          这一节是集成了三个小部分的内容，分别是简述、ContextManager、Memory 简述这个就是上下文工程的必要性，是Agent工程的核心命题。上下文暴涨的问题：  撞窗口：就是一次最多能读的内容 烧钱：每轮都会重新发送整段历史，同个内容反复计费 变笨：之前有说过上下文越长，中间部分被模型关注到的概率越低    其中messages里不同角色的消息消耗的token也不同：  system：最少
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-11-16 18:25" pubdate>
               2026-11-16
             </time>
           </div>
         
         
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/ai-agent/" class="category-chain-item">ai-agent</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/ai-agent-learning/">#ai-agent-learning</a>
+            
+          </div>
         
       </div>
     </article>
@@ -860,67 +921,6 @@
           <div class="post-meta mr-3">
             <i class="iconfont icon-date"></i>
             <time datetime="2026-11-07 14:55" pubdate>
-              2026-11-07
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/ai-agent/" class="category-chain-item">ai-agent</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/ai-agent-learning/">#ai-agent-learning</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/11/07/chat-and-code/" target="_self">
-          chat and code
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/11/07/chat-and-code/" target="_self">
-        <div>
-          这一节主要看看和大模型对话在代码里是什么样的   先来介绍一下核心方法调用，client.chat.completions.create，用来发送一次请求给大模型   核心参数 messages（必填）这个就是模型的上下文   model（必填）你选择的模型id，比如”deepseek-chat”   stream（非必填，默认False）函数返回值完全取决于这个参数，后面会介绍两种返回方式
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-11-07 10:51" pubdate>
               2026-11-07
             </time>
           </div>
