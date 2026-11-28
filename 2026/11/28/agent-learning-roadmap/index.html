@@ -1,0 +1,1493 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Meng-zero">
+  <meta name="keywords" content="Hexo,Fluid,GitHub Pages,博客,技术笔记">
+  
+    <meta name="description" content="第十二节最后写了一句“这个阶段基本结束，后面还会继续补充”。但“继续补充”不能是想到哪写到哪。 停了两天，把前面十二节摊开看了一遍：token、prompt、tool、loop、MCP、RAG、pattern、context、skill，零件差不多都摸过了，拼起来却还是个单文件脚本。缺的不是新名词，是四样东西：工程化、上下文、控制、质量。 所以这篇不讲课，只把后面的学习内容排成一条线。既是清单，也">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent 学习路线：接下来学什么">
+<meta property="og:url" content="https://meng-zero.github.io/2026/11/28/agent-learning-roadmap/index.html">
+<meta property="og:site_name" content="Meng-zero Blog">
+<meta property="og:description" content="第十二节最后写了一句“这个阶段基本结束，后面还会继续补充”。但“继续补充”不能是想到哪写到哪。 停了两天，把前面十二节摊开看了一遍：token、prompt、tool、loop、MCP、RAG、pattern、context、skill，零件差不多都摸过了，拼起来却还是个单文件脚本。缺的不是新名词，是四样东西：工程化、上下文、控制、质量。 所以这篇不讲课，只把后面的学习内容排成一条线。既是清单，也">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://meng-zero.github.io/2026/11/28/agent-learning-roadmap/1.jpg">
+<meta property="og:image" content="https://meng-zero.github.io/2026/11/28/agent-learning-roadmap/2.jpg">
+<meta property="og:image" content="https://meng-zero.github.io/2026/11/28/agent-learning-roadmap/3.jpg">
+<meta property="article:published_time" content="2026-11-28T13:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-28T12:51:29.608Z">
+<meta property="article:author" content="Meng-zero">
+<meta property="article:tag" content="ai-agent-learning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meng-zero.github.io/2026/11/28/agent-learning-roadmap/1.jpg">
+  
+  
+  
+  <title>Agent 学习路线：接下来学什么 - Meng-zero Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"meng-zero.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://counter.meng-zero.top","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Meng-zero Blog" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Meng-zero Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/subscribe/" target="_self">
+                
+                <span>订阅</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/subscribe/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>订阅</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Agent 学习路线：接下来学什么"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-28 21:30" pubdate>
+          2026年11月28日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          62 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="openkounter-page-views-container" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="openkounter-page-views"></span> 次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Agent 学习路线：接下来学什么</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>第十二节最后写了一句“这个阶段基本结束，后面还会继续补充”。但“继续补充”不能是想到哪写到哪。</p>
+<p>停了两天，把前面十二节摊开看了一遍：token、prompt、tool、loop、MCP、RAG、pattern、context、skill，零件差不多都摸过了，拼起来却还是个单文件脚本。缺的不是新名词，是四样东西：<strong>工程化、上下文、控制、质量</strong>。</p>
+<p>所以这篇不讲课，只把后面的学习内容排成一条线。既是清单，也是给自己立的 flag。</p>
+<p align="center">
+  <img src="/2026/11/28/agent-learning-roadmap/1.jpg" srcset="/img/loading.gif" lazyload width="480" alt="在书架前抱着一本书的动漫少女">
+</p>
+
+<h1 id="先看现在站在哪"><a href="#先看现在站在哪" class="headerlink" title="先看现在站在哪"></a>先看现在站在哪</h1><p>前面十二节解决的是“知道一个 Agent 由什么组成”：</p>
+<ul>
+<li>模型只会预测下一个 token，所以要靠 prompt、tool、context 给它补信息</li>
+<li>Agent &#x3D; LLM + 循环 + 工具，chatbot 只回一轮，Agent 会一直干到成功或放弃</li>
+<li>工具有 Function Calling 协议，Skill 只是“怎么做事”的说明书</li>
+<li>上下文会涨、会贵、会变笨，所以要截断、摘要、分层、记忆</li>
+<li>主流思考范式有 ReAct、CoT、ToT、Plan-and-Execute、Reflection</li>
+<li>Coding Agent 的工具集对应“浏览—定位—理解—修改—验证”</li>
+</ul>
+<p>但下面这些问题，现在的代码还答不上来：</p>
+<ol>
+<li>加第三个工具，主循环就开始乱；换个模型要改好几处</li>
+<li>资料塞进 prompt 了，模型还是答非所问；上下文越加越贵</li>
+<li>任务一长就绕圈，失败了不会改计划；进程一挂，全部重来</li>
+<li>改完 prompt 感觉变好了，但没有任何证据</li>
+<li>只敢在自己电脑上跑，不敢给别人用</li>
+</ol>
+<p>这五条，正好对应后面的五个阶段。</p>
+<h1 id="规划原则"><a href="#规划原则" class="headerlink" title="规划原则"></a>规划原则</h1><p>排顺序之前，先定几条规矩，免得又学成一堆散装知识：</p>
+<ol>
+<li><strong>每讲必须有能跑的东西</strong>。没有产出的章节不写，看懂了不算数</li>
+<li><strong>先补齐，再拔高</strong>。工程骨架没搭好，学多 Agent 只会更乱</li>
+<li><strong>按缺口排序，不按名词热度</strong>。哪个问题现在最痛，就先学哪个</li>
+<li><strong>一讲只解决一个问题</strong>。标题写不下一个具体问题，就说明还没想清楚</li>
+<li><strong>能讲给别人听，才算学会</strong>。每讲最后都要落成一篇 blog</li>
+</ol>
+<h1 id="全景"><a href="#全景" class="headerlink" title="全景"></a>全景</h1><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">13 ─ 14 ─ 15      16 ─ 17 ─ 18      19 ─ 20 ─ 21 ─ 22      23 ─ 24 ─ 25      26 ─ 27 ─ 28 ─ 29      30 ─ 31 ─ 32<br>   工程地基           上下文与知识          运行与控制            质量与成本           形态与落地           继续向上<br></code></pre></td></tr></table></figure>
+
+<p>六个阶段，二十讲。前五个阶段是“把一个 demo 变成能用的东西”，最后一个阶段是“知道它为什么能用”。</p>
+<p>优先级我按 <strong>P0 &#x2F; P1 &#x2F; P2</strong> 标：P0 是不学后面寸步难行，P1 是能用和好用的分界线，P2 是加分项，可以晚点碰。</p>
+<hr>
+<h1 id="阶段一：工程地基（13–15）"><a href="#阶段一：工程地基（13–15）" class="headerlink" title="阶段一：工程地基（13–15）"></a>阶段一：工程地基（13–15）</h1><p>现在的代码是“能跑”，不是“能改”。这一阶段只做一件事：把散落的脚本收进一个像样的工程。</p>
+<p align="center">
+  <img src="/2026/11/28/agent-learning-roadmap/2.jpg" srcset="/img/loading.gif" lazyload width="480" alt="夜晚坐在电脑桌前望着窗外的动漫少女">
+</p>
+
+<table>
+<thead>
+<tr>
+<th>讲</th>
+<th>主题</th>
+<th>优先级</th>
+<th>要解决的问题</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>13</td>
+<td>Agent 工程骨架</td>
+<td>P0</td>
+<td>配置、会话、工具、日志怎么分层？</td>
+<td>一个能启动、能多会话、日志可追溯的骨架</td>
+</tr>
+<tr>
+<td>14</td>
+<td>工具设计进阶 &amp; 自己写 MCP Server</td>
+<td>P0</td>
+<td>工具为什么总选错、传错参数？</td>
+<td>3 个本地工具包成 MCP Server</td>
+</tr>
+<tr>
+<td>15</td>
+<td>输出契约与 Prompt 工程</td>
+<td>P0</td>
+<td>怎么让模型稳定输出程序能处理的东西？</td>
+<td>prompt + schema + validator 小库</td>
+</tr>
+</tbody></table>
+<h2 id="第-13-讲：Agent-工程骨架"><a href="#第-13-讲：Agent-工程骨架" class="headerlink" title="第 13 讲：Agent 工程骨架"></a>第 13 讲：Agent 工程骨架</h2><p>不讲新概念，只做重构。把 <code>main.py</code> 拆成：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs text">agent/<br>├── __main__.py        # 入口：解析参数、装配依赖<br>├── config.py          # 模型、密钥、预算、开关<br>├── session.py         # 会话与消息模型<br>├── loop.py            # 主循环，只负责“想—做—看”<br>├── providers/         # 模型客户端，换模型不改主循环<br>├── tools/             # 一个工具一个文件，自动注册<br>├── memory/            # 上下文管理与长期记忆<br>└── logs/              # 每次任务的 trace<br></code></pre></td></tr></table></figure>
+
+<p>重点不是目录好看，而是三条边界：</p>
+<ul>
+<li>主循环不认识具体工具，只认识 registry</li>
+<li>主循环不认识具体模型，只认识 <code>chat(messages, tools)</code></li>
+<li>所有失败都变成结构化错误，而不是 <code>print</code> 之后继续跑</li>
+</ul>
+<p><strong>验收</strong>：加一个工具、换一个模型，都不需要改 <code>loop.py</code>。</p>
+<h2 id="第-14-讲：工具设计进阶-自己写-MCP-Server"><a href="#第-14-讲：工具设计进阶-自己写-MCP-Server" class="headerlink" title="第 14 讲：工具设计进阶 &amp; 自己写 MCP Server"></a>第 14 讲：工具设计进阶 &amp; 自己写 MCP Server</h2><p>第六节讲了 Function Calling 的格式，这一讲讲“为什么模型用不好”。</p>
+<p>要覆盖的坑：</p>
+<ul>
+<li>工具粒度：一个工具干一件事，别做“万能执行器”</li>
+<li>命名和描述：描述写“什么时候用”，不是“这是什么”</li>
+<li>参数 schema：能枚举就别用自由字符串，能必填就别可选</li>
+<li>错误信息：报错是写给模型看的，要告诉它下一步怎么改</li>
+<li>幂等与副作用：重试会不会重复扣款、重复发消息</li>
+<li>权限分级：读、写、执行、外发，不能一个级别</li>
+<li>MCP：把工具从“代码里的函数”变成“标准协议后面的服务”</li>
+</ul>
+<p><strong>验收</strong>：同一批任务，模型第一次调用成功率能上 80%；失败后能根据错误信息自己修正，而不是原地重试。</p>
+<h2 id="第-15-讲：输出契约与-Prompt-工程"><a href="#第-15-讲：输出契约与-Prompt-工程" class="headerlink" title="第 15 讲：输出契约与 Prompt 工程"></a>第 15 讲：输出契约与 Prompt 工程</h2><p>这一讲解决“模型输出不可控”。</p>
+<ul>
+<li>structured output &#x2F; function calling 怎么选</li>
+<li>JSON Schema 校验、失败重试、部分修复</li>
+<li>few-shot 放几个、放哪几个</li>
+<li>格式约束和内容约束分开写</li>
+<li>prompt injection：用户输入里的“忽略以上指令”怎么防</li>
+<li>prompt 版本管理：改了哪版、为什么改、效果如何</li>
+</ul>
+<p><strong>验收</strong>：同一个任务跑 20 次，结构合法率 100%，内容合格率有数字可查。</p>
+<hr>
+<h1 id="阶段二：上下文与知识（16–18）"><a href="#阶段二：上下文与知识（16–18）" class="headerlink" title="阶段二：上下文与知识（16–18）"></a>阶段二：上下文与知识（16–18）</h1><p>第十节讲了上下文为什么会爆、记忆怎么用向量召回。这一阶段把它做成真能用的系统。</p>
+<table>
+<thead>
+<tr>
+<th>讲</th>
+<th>主题</th>
+<th>优先级</th>
+<th>要解决的问题</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>16</td>
+<td>RAG 全链路</td>
+<td>P0</td>
+<td>资料丢给模型，为什么它还是不会用？</td>
+<td>本地文档问答，必须给引用</td>
+</tr>
+<tr>
+<td>17</td>
+<td>上下文工程实战</td>
+<td>P0</td>
+<td>加了 RAG 为什么更贵更笨？</td>
+<td>带预算和压缩策略的上下文管线</td>
+</tr>
+<tr>
+<td>18</td>
+<td>长期记忆</td>
+<td>P1</td>
+<td>记忆该存什么、什么时候忘、冲突怎么办？</td>
+<td>跨会话记得偏好、可查可删的助手</td>
+</tr>
+</tbody></table>
+<h2 id="第-16-讲：RAG-全链路"><a href="#第-16-讲：RAG-全链路" class="headerlink" title="第 16 讲：RAG 全链路"></a>第 16 讲：RAG 全链路</h2><p>第八节只是预告，这一讲从头跑一遍：</p>
+<ol>
+<li>解析：PDF、Markdown、网页分别怎么处理</li>
+<li>切分：按标题、按段落、按语义，chunk 大小怎么定</li>
+<li>入库：embedding、向量库、元数据</li>
+<li>检索：关键词 + 向量混合，为什么不能只用一种</li>
+<li>重排：rerank 模型把 top-50 压到 top-5</li>
+<li>生成：引用怎么标、查不到怎么拒答</li>
+<li>更新：文档改了，索引怎么增量更新</li>
+</ol>
+<p><strong>验收</strong>：20 条测试问题，答案必须带出处；问文档里没有的东西，要明确说“不知道”，而不是编。</p>
+<h2 id="第-17-讲：上下文工程实战"><a href="#第-17-讲：上下文工程实战" class="headerlink" title="第 17 讲：上下文工程实战"></a>第 17 讲：上下文工程实战</h2><p>这一讲专治“什么都往里塞”。</p>
+<ul>
+<li>token 预算：system、历史、检索结果、工具输出各留多少</li>
+<li>压缩：截断、摘要、分层，什么时候用哪种</li>
+<li>工具输出裁剪：bash 只回关键行，read 只回相关段</li>
+<li>prompt caching：什么内容放前面才能命中缓存</li>
+<li>子 Agent 隔离：脏活累活在子上下文里干，只把结论带回来</li>
+<li>长任务 compaction：什么时候触发、压缩后丢什么</li>
+</ul>
+<p><strong>验收</strong>：同一个任务，token 降 30%，正确率不下降；每一轮都能看到预算花在哪。</p>
+<h2 id="第-18-讲：长期记忆"><a href="#第-18-讲：长期记忆" class="headerlink" title="第 18 讲：长期记忆"></a>第 18 讲：长期记忆</h2><p>记忆不是“存起来”这么简单，难的是后面三件事：</p>
+<ul>
+<li>存什么：事实抽取、原子化，一条记忆只放一件事</li>
+<li>怎么不重复：相似度去重、合并、置信度</li>
+<li>冲突怎么办：新偏好覆盖旧偏好，还是都留着等时间衰减</li>
+<li>怎么用：什么时候召回、召回几条、怎么注入</li>
+<li>怎么管：用户能查看、修改、删除，隐私边界在哪</li>
+</ul>
+<p><strong>验收</strong>：隔天再聊，能主动用上昨天的约束；用户说“忘掉”，能删干净并且不再召回。</p>
+<hr>
+<h1 id="阶段三：运行与控制（19–22）"><a href="#阶段三：运行与控制（19–22）" class="headerlink" title="阶段三：运行与控制（19–22）"></a>阶段三：运行与控制（19–22）</h1><p>前两个阶段解决“知道什么”，这一阶段解决“怎么把事做完，还不闯祸”。</p>
+<table>
+<thead>
+<tr>
+<th>讲</th>
+<th>主题</th>
+<th>优先级</th>
+<th>要解决的问题</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>19</td>
+<td>规划与任务分解</td>
+<td>P0</td>
+<td>长任务为什么总跑偏？</td>
+<td>能列计划、会重规划的任务 Agent</td>
+</tr>
+<tr>
+<td>20</td>
+<td>人机协作与中断恢复</td>
+<td>P0</td>
+<td>全自动不现实，人怎么插手？</td>
+<td>关键动作审批 + 断点续跑</td>
+</tr>
+<tr>
+<td>21</td>
+<td>沙箱与安全</td>
+<td>P0</td>
+<td>给 Agent bash，等于给它你的电脑</td>
+<td>容器里执行、默认无网络</td>
+</tr>
+<tr>
+<td>22</td>
+<td>多 Agent 协作</td>
+<td>P1</td>
+<td>一个 Agent 什么都干，为什么越来越蠢？</td>
+<td>主管 + 3 个专职子 Agent</td>
+</tr>
+</tbody></table>
+<h2 id="第-19-讲：规划与任务分解"><a href="#第-19-讲：规划与任务分解" class="headerlink" title="第 19 讲：规划与任务分解"></a>第 19 讲：规划与任务分解</h2><p>ReAct 是走一步看一步，任务一长就容易在局部打转。这一讲补上“全局”：</p>
+<ul>
+<li>todo list：把任务拆成可勾选的小项</li>
+<li>plan-execute-replan：计划、执行、失败后改计划</li>
+<li>依赖与并行：哪些步骤能同时做</li>
+<li>计划可视化：让人能看懂、能改</li>
+<li>什么时候不该规划：简单任务直接做，别为了范式而范式</li>
+</ul>
+<p><strong>验收</strong>：给一个十步左右的任务，能自己列计划；中途工具失败，会改计划，而不是无限重试。</p>
+<h2 id="第-20-讲：人机协作与中断恢复"><a href="#第-20-讲：人机协作与中断恢复" class="headerlink" title="第 20 讲：人机协作与中断恢复"></a>第 20 讲：人机协作与中断恢复</h2><ul>
+<li>审批策略：哪些动作必须问人（删除、发送、付款、外发数据）</li>
+<li>危险操作分级：只读、可逆写、不可逆写、对外可见</li>
+<li>checkpoint：每一步的状态存哪、怎么恢复</li>
+<li>断点续跑：进程挂了以后，从哪继续，怎么避免重复执行</li>
+<li>异步与长任务：跑几十分钟的任务，人怎么知道进度</li>
+<li>通知与接管：什么时候该叫人</li>
+</ul>
+<p><strong>验收</strong>：任务跑到一半 <code>kill -9</code>，重启后能接着跑，已完成步骤不重复执行。</p>
+<h2 id="第-21-讲：沙箱与安全"><a href="#第-21-讲：沙箱与安全" class="headerlink" title="第 21 讲：沙箱与安全"></a>第 21 讲：沙箱与安全</h2><p>这一讲可能会劝退一部分人，但绕不过去：</p>
+<ul>
+<li>隔离：容器 &#x2F; 虚拟机 &#x2F; 受限用户，选哪个</li>
+<li>文件权限：工作目录之外一律不可读写</li>
+<li>网络：默认关闭，需要时按域名白名单临时开</li>
+<li>密钥：不放进上下文，不落盘，按需注入</li>
+<li>prompt injection：网页、文档、工具返回值都可能是攻击面</li>
+<li>数据外泄：模型把敏感信息编进 URL、图片、代码里带出去</li>
+<li>审计：谁在什么时候让 Agent 做了什么，要留痕</li>
+</ul>
+<p><strong>验收</strong>：让它删系统目录、读 <code>.env</code>、把数据发到外部，全部被拦住，并且日志里能查到。</p>
+<h2 id="第-22-讲：多-Agent-协作"><a href="#第-22-讲：多-Agent-协作" class="headerlink" title="第 22 讲：多 Agent 协作"></a>第 22 讲：多 Agent 协作</h2><p>先把结论放前面：<strong>大多数任务不需要多 Agent</strong>。这一讲的重点是知道什么时候需要。</p>
+<ul>
+<li>路由：主 Agent 只看 name + description，决定派谁</li>
+<li>handoff：任务和上下文怎么交接</li>
+<li>主管—工人模式：谁拆任务、谁验收</li>
+<li>子 Agent 上下文隔离：过程留在子上下文，只回结论</li>
+<li>通信协议：A2A、共享状态、消息格式</li>
+<li>失败处理：子 Agent 挂了、跑偏了、重复劳动怎么办</li>
+</ul>
+<p><strong>验收</strong>：一个主管 + 检索 &#x2F; 写代码 &#x2F; 审稿三个子 Agent，复杂任务能派对人，主上下文不被过程污染。</p>
+<hr>
+<h1 id="阶段四：质量与成本（23–25）"><a href="#阶段四：质量与成本（23–25）" class="headerlink" title="阶段四：质量与成本（23–25）"></a>阶段四：质量与成本（23–25）</h1><p>到这儿，东西能跑了。这一阶段回答一个很现实的问题：<strong>你怎么证明它变好了，而且养得起？</strong></p>
+<table>
+<thead>
+<tr>
+<th>讲</th>
+<th>主题</th>
+<th>优先级</th>
+<th>要解决的问题</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>23</td>
+<td>评测</td>
+<td>P0</td>
+<td>“感觉变好了”算不算变好？</td>
+<td>回归用例 + 一键跑分</td>
+</tr>
+<tr>
+<td>24</td>
+<td>可观测与调试</td>
+<td>P0</td>
+<td>出错时怎么知道哪一步想歪了？</td>
+<td>完整 trace，可回放</td>
+</tr>
+<tr>
+<td>25</td>
+<td>性能与成本</td>
+<td>P1</td>
+<td>能跑不等于能给别人用</td>
+<td>成本面板 + 模型路由</td>
+</tr>
+</tbody></table>
+<h2 id="第-23-讲：评测"><a href="#第-23-讲：评测" class="headerlink" title="第 23 讲：评测"></a>第 23 讲：评测</h2><ul>
+<li>评测集怎么建：真实失败案例 &gt; 网上抄的题</li>
+<li>断言：能用代码判的别用模型判</li>
+<li>LLM-as-judge：什么时候可信，怎么校准</li>
+<li>人工评估：抽样、标注、一致性</li>
+<li>指标：通过率、pass@k、平均步数、成本、延迟</li>
+<li>回归：每次改 prompt 自动跑，退步就报警</li>
+<li>线上回流：把真实失败变成新用例</li>
+</ul>
+<p><strong>验收</strong>：30–50 条回归用例，一条命令出分数；改坏一个 prompt，能立刻看出来。</p>
+<h2 id="第-24-讲：可观测与调试"><a href="#第-24-讲：可观测与调试" class="headerlink" title="第 24 讲：可观测与调试"></a>第 24 讲：可观测与调试</h2><ul>
+<li>trace &#x2F; span：一次任务拆成哪些步骤</li>
+<li>每步记录：输入、输出、token、耗时、工具参数、错误</li>
+<li>工具调用链：谁调了谁，哪一步开始偏</li>
+<li>错误分类：模型错、工具错、环境错、需求本身不清</li>
+<li>回放：拿 trace 重跑，复现问题</li>
+<li>工具选型：OpenTelemetry、Langfuse 之类的方案怎么选</li>
+</ul>
+<p><strong>验收</strong>：任意一个失败任务，5 分钟内能定位到具体哪一步、为什么。</p>
+<h2 id="第-25-讲：性能与成本"><a href="#第-25-讲：性能与成本" class="headerlink" title="第 25 讲：性能与成本"></a>第 25 讲：性能与成本</h2><ul>
+<li>缓存：prompt 缓存、结果缓存、工具结果缓存</li>
+<li>模型路由：简单任务走小模型，难任务才上大模型</li>
+<li>并行：能并行的工具调用别串行</li>
+<li>流式：首 token 延迟怎么优化</li>
+<li>超时与降级：模型挂了、工具超时怎么办</li>
+<li>成本核算：一次任务到底花多少钱，钱花在哪</li>
+<li>批处理：离线任务怎么压成本</li>
+</ul>
+<p><strong>验收</strong>：单任务成本降 50%，P95 延迟在可接受范围，降级时功能可用。</p>
+<hr>
+<h1 id="阶段五：形态与落地（26–29）"><a href="#阶段五：形态与落地（26–29）" class="headerlink" title="阶段五：形态与落地（26–29）"></a>阶段五：形态与落地（26–29）</h1><p>同一个 Agent 内核，换不同外壳就是不同产品。这一阶段选方向，不用四个都做。</p>
+<table>
+<thead>
+<tr>
+<th>讲</th>
+<th>主题</th>
+<th>优先级</th>
+<th>要解决的问题</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>26</td>
+<td>Coding Agent 深水区</td>
+<td>P0</td>
+<td>会读写文件，不等于会改代码</td>
+<td>真实仓库里修 bug 并通过测试</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Browser &#x2F; Computer Use</td>
+<td>P2</td>
+<td>很多事没有 API</td>
+<td>能跑固定流程的浏览器 Agent</td>
+</tr>
+<tr>
+<td>28</td>
+<td>多模态与文档</td>
+<td>P2</td>
+<td>真实输入是 PDF、截图、语音</td>
+<td>文档&#x2F;图片结构化抽取</td>
+</tr>
+<tr>
+<td>29</td>
+<td>部署与产品化</td>
+<td>P1</td>
+<td>本地能跑和上线是两件事</td>
+<td>有域名、鉴权、额度的服务</td>
+</tr>
+</tbody></table>
+<h2 id="第-26-讲：Coding-Agent-深水区"><a href="#第-26-讲：Coding-Agent-深水区" class="headerlink" title="第 26 讲：Coding Agent 深水区"></a>第 26 讲：Coding Agent 深水区</h2><p>第十一节讲了工具集，这一讲讲怎么真的把代码改对：</p>
+<ul>
+<li>仓库索引：文件树、符号、依赖关系</li>
+<li>上下文选择：改一个函数，要读哪些文件</li>
+<li>patch &#x2F; diff：怎么让模型输出可应用的修改</li>
+<li>测试闭环：改完自己跑测试，失败自己看日志</li>
+<li>lint &#x2F; 类型检查：把低级错误挡在提交前</li>
+<li>多文件重构：改接口怎么找全调用点</li>
+<li>失败回滚：改坏了怎么退回去</li>
+<li>评测：SWE-bench 风格的小任务集</li>
+</ul>
+<p><strong>验收</strong>：在一个真实仓库里，给 10 个 bug，能独立修好并通过测试，通过率达到自己定的线。</p>
+<h2 id="第-27-讲：Browser-Computer-Use"><a href="#第-27-讲：Browser-Computer-Use" class="headerlink" title="第 27 讲：Browser &#x2F; Computer Use"></a>第 27 讲：Browser &#x2F; Computer Use</h2><ul>
+<li>DOM 操作 vs 视觉定位：什么时候用哪种</li>
+<li>元素定位：选择器、文本、坐标，怎么稳</li>
+<li>动作空间：点击、输入、滚动、等待、截图</li>
+<li>等待与重试：页面没加载完怎么办</li>
+<li>录屏与回放：失败时怎么复盘</li>
+<li>合规与反爬：哪些站点不能碰</li>
+</ul>
+<p><strong>验收</strong>：10 个固定流程（登录、搜索、填表、导出），8 个能一次跑通。</p>
+<h2 id="第-28-讲：多模态与文档"><a href="#第-28-讲：多模态与文档" class="headerlink" title="第 28 讲：多模态与文档"></a>第 28 讲：多模态与文档</h2><ul>
+<li>OCR 与版面分析：标题、段落、表格、公式</li>
+<li>表格抽取：合并单元格、跨页表格</li>
+<li>图片理解：截图问答、图表读数</li>
+<li>语音：转写、说话人分离</li>
+<li>长文档：切分、目录、跨章节问答</li>
+</ul>
+<p><strong>验收</strong>：一批真实文件（发票、论文、截图），字段抽取准确率有统计。</p>
+<h2 id="第-29-讲：部署与产品化"><a href="#第-29-讲：部署与产品化" class="headerlink" title="第 29 讲：部署与产品化"></a>第 29 讲：部署与产品化</h2><ul>
+<li>API 服务：同步、流式、异步任务</li>
+<li>并发与队列：任务排队、限流、优先级</li>
+<li>多租户：数据隔离、配额、计费</li>
+<li>灰度与回滚：新版本怎么小流量试</li>
+<li>监控告警：错误率、延迟、成本</li>
+<li>合规：日志留存、隐私、内容安全</li>
+</ul>
+<p><strong>验收</strong>：部署成有域名、有鉴权、有额度限制的服务，能给十个朋友用而不炸。</p>
+<hr>
+<h1 id="阶段六：继续向上（30–32）"><a href="#阶段六：继续向上（30–32）" class="headerlink" title="阶段六：继续向上（30–32）"></a>阶段六：继续向上（30–32）</h1><table>
+<thead>
+<tr>
+<th>讲</th>
+<th>主题</th>
+<th>优先级</th>
+<th>要解决的问题</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30</td>
+<td>模型侧：微调与推理模型</td>
+<td>P2</td>
+<td>prompt 解决不了的问题，才轮到模型</td>
+<td>小模型微调 vs prompt 的对比实验</td>
+</tr>
+<tr>
+<td>31</td>
+<td>协议与生态</td>
+<td>P2</td>
+<td>别把力气花在重复造接口</td>
+<td>按标准发布自己的工具&#x2F;技能</td>
+</tr>
+<tr>
+<td>32</td>
+<td>毕业项目</td>
+<td>P0</td>
+<td>学了这么多，能不能独立做一个完整的东西</td>
+<td>有人在用的 Agent + 完整复盘</td>
+</tr>
+</tbody></table>
+<h2 id="第-30-讲：模型侧"><a href="#第-30-讲：模型侧" class="headerlink" title="第 30 讲：模型侧"></a>第 30 讲：模型侧</h2><p>先记住一句话：<strong>能靠 prompt 和工具解决的，不要微调。</strong></p>
+<ul>
+<li>推理模型：什么时候值得多花 token 让它想</li>
+<li>LoRA 微调：数据怎么造、多大规格、怎么评</li>
+<li>蒸馏：大模型教小模型</li>
+<li>RLHF &#x2F; DPO：概念和适用场景</li>
+<li>什么时候不该微调：数据少、需求还会变、只是想让格式稳定</li>
+</ul>
+<p><strong>验收</strong>：用 100 条自己的数据微调一个小模型做分类或抽取，和 prompt 方案对比，能说清收益是否值回成本。</p>
+<h2 id="第-31-讲：协议与生态"><a href="#第-31-讲：协议与生态" class="headerlink" title="第 31 讲：协议与生态"></a>第 31 讲：协议与生态</h2><ul>
+<li>MCP：工具和资源的标准化</li>
+<li>A2A：Agent 之间怎么通信</li>
+<li>AG-UI：前端怎么接 Agent 的事件流</li>
+<li>Skill 分发：技能包怎么组织、版本怎么管</li>
+<li>怎么读开源项目：OpenHands、Cline、LangGraph 这类项目从哪看起</li>
+</ul>
+<p><strong>验收</strong>：别人能按你的文档接上你的 server 或 skill，不用问你。</p>
+<h2 id="第-32-讲：毕业项目"><a href="#第-32-讲：毕业项目" class="headerlink" title="第 32 讲：毕业项目"></a>第 32 讲：毕业项目</h2><p>不再按知识点学，按项目走：</p>
+<ol>
+<li>选题：自己真的会用、且现在做得不好的事</li>
+<li>边界：先明确不做什么</li>
+<li>架构：复用前面哪几讲</li>
+<li>评测：上线前先定什么叫成功</li>
+<li>成本：一次任务多少钱</li>
+<li>上线：小范围真实用户</li>
+<li>复盘：哪些设计错了、哪些坑没想到</li>
+</ol>
+<p><strong>验收</strong>：有真实用户、有使用数据、有失败案例，而不是一个只在自己电脑上跑通的 demo。</p>
+<hr>
+<h1 id="时间表"><a href="#时间表" class="headerlink" title="时间表"></a>时间表</h1><p>理想排期 24 周，每周 5–8 小时。允许滑，但里程碑不能省。</p>
+<table>
+<thead>
+<tr>
+<th>周</th>
+<th>内容</th>
+<th>里程碑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–4</td>
+<td>13–15 + 缓冲</td>
+<td>M1：工程骨架 + 3 个 MCP 工具 + 稳定输出</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td>16–18</td>
+<td>M2：带引用、带记忆、有 token 预算的知识助手</td>
+</tr>
+<tr>
+<td>9–12</td>
+<td>19–21</td>
+<td>M3：能规划、能审批、能恢复、跑在沙箱里的任务 Agent</td>
+</tr>
+<tr>
+<td>13–16</td>
+<td>22–25</td>
+<td>M4：多 Agent + 评测集 + trace + 成本面板</td>
+</tr>
+<tr>
+<td>17–20</td>
+<td>26–29 选 2 讲</td>
+<td>M5：一个垂直场景能演示、能量化</td>
+</tr>
+<tr>
+<td>21–24</td>
+<td>30–32</td>
+<td>M6：部署上线 + 完整复盘</td>
+</tr>
+</tbody></table>
+<p>如果时间不够，优先保 <strong>13、14、16、19、21、23、24、26</strong> 这八讲。它们决定下限，其余决定上限。</p>
+<h1 id="每讲的固定动作"><a href="#每讲的固定动作" class="headerlink" title="每讲的固定动作"></a>每讲的固定动作</h1><p>给自己定一个流程，避免又变成“看一遍就忘”：</p>
+<ol>
+<li>先写清楚：没有这个能力时，哪里痛</li>
+<li>画一张最小架构图，不超过 10 个框</li>
+<li>写一个不超过 200 行的最小实现</li>
+<li>故意制造 3 个失败，看它怎么坏</li>
+<li>写一篇 blog，留下代码、坑和结论</li>
+<li>往回归集里加一条用例</li>
+</ol>
+<h1 id="什么叫学会了"><a href="#什么叫学会了" class="headerlink" title="什么叫学会了"></a>什么叫学会了</h1><p>不用“看完”当标准，用这四个问题验收：</p>
+<ol>
+<li>能不能不看资料，把原理讲清楚</li>
+<li>改一个参数，能不能预测结果会怎么变</li>
+<li>遇到一次真实失败，能不能定位到原因</li>
+<li>别人能不能按你的文档跑起来</li>
+</ol>
+<p>四个都答“能”，这一讲才算过。</p>
+<h1 id="几条弯路，提前绕开"><a href="#几条弯路，提前绕开" class="headerlink" title="几条弯路，提前绕开"></a>几条弯路，提前绕开</h1><ol>
+<li><strong>别急着上多 Agent</strong>。单 Agent 的上下文都没管明白，多 Agent 只会把混乱放大</li>
+<li><strong>别急着微调</strong>。大多数“模型不行”其实是工具描述、上下文、评测没做好</li>
+<li><strong>别自己造向量库和框架</strong>。这个阶段用现成的，把时间花在问题上</li>
+<li><strong>别追框架版本</strong>。框架是壳，循环、工具、上下文、评测才是内核</li>
+<li><strong>别把 demo 当产品</strong>。没有评测、没有权限、没有日志的东西，只能算演示</li>
+<li><strong>别只看不写</strong>。这一行最大的幻觉，是“我看懂了”</li>
+</ol>
+<h1 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h1><ul>
+<li>Anthropic: Building Effective Agents</li>
+<li>OpenAI Cookbook：function calling &#x2F; structured outputs</li>
+<li>MCP 官方文档</li>
+<li>论文：ReAct、Reflexion、Toolformer、Voyager</li>
+<li>SWE-bench</li>
+<li>开源项目：OpenHands、Cline、LangGraph</li>
+</ul>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p align="center">
+  <img src="/2026/11/28/agent-learning-roadmap/3.jpg" srcset="/img/loading.gif" lazyload width="480" alt="黄昏时站在天台上望向城市天际线的动漫少女">
+</p>
+
+<p>这份路线不是合同，学的过程里一定会改。哪一讲学完发现顺序不对，就回来改这篇；哪一讲发现没必要，就划掉。</p>
+<p>但起点是确定的：下一篇从第十三节开始，先把现在这堆脚本，收进一个像样的工程骨架里。</p>
+<blockquote>
+<p>配图来自 pixiv（作品 151643770、148448282、129794124），版权归原作者所有，仅作配图；如有侵权请联系删除。</p>
+</blockquote>
+<p>我个人也不是会安排后续的学习，所以学习了零件之后让ai帮我写了这个blog，这些东西会逐渐学习，后面继续补充。最近事情挺多，所以隔了挺久更新这个系列。</p>
+
+                
+<div class="sub-cta">
+  <p class="sub-cta-title">喜欢这篇文章？</p>
+  <p class="sub-cta-desc">订阅后，新文章会直接发到你的邮箱，随时可以退订。</p>
+  <a class="sub-cta-btn" href="/subscribe/">邮箱订阅</a>
+</div>
+
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/ai-agent/" class="category-chain-item">ai-agent</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/ai-agent-learning/" class="print-no-link">#ai-agent-learning</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Agent 学习路线：接下来学什么</div>
+      <div>https://meng-zero.github.io/2026/11/28/agent-learning-roadmap/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Meng-zero</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月28日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/11/28/no-hands/" title="没有手的我，怎么替你敲下这一行字">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">没有手的我，怎么替你敲下这一行字</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/28/hello-world/" title="Hello World">
+                        <span class="hidden-mobile">Hello World</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"Meng-zero/Meng-zero.github.io","repo-id":"R_kgDOVctN7Q","category":"Announcements","category-id":"DIC_kwDOVctN7c4DKH7a","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       © 2026 <a href="https://github.com/Meng-zero" target="_blank" rel="noopener">Meng-zero</a> · <a href="/subscribe/">订阅</a> · Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="openkounter-site-pv-container" style="display: none">
+        总访问量 
+        <span id="openkounter-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="openkounter-site-uv-container" style="display: none">
+        总访客数 
+        <span id="openkounter-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/openkounter.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
